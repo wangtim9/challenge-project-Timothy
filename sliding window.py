@@ -12,7 +12,7 @@ from window import sliding_window
 
 #desktop_path = os.path.join(os.path.expanduser("~"), "Desktop")
 
-cap = cv2.VideoCapture(r"D:\wangtim27\Documents\gnw vid.mp4")
+cap = cv2.VideoCapture(r"D:\wangtim27\Documents\gnwb vid.mp4")
 
 maroon, burp = [50,62,126], [90,81,140]#Bowser
 cyan = [129,133,80]#G&W
@@ -51,6 +51,10 @@ while True:
     #hsvImage[912:1126, 400:780] = 0#removing character icon
 
     #hsvImage[0:65, 204:1700] = 0#removing overlay
+
+    im_bw[0:1700, 10:225] = 255
+
+    edge = cv2.Canny(im_bw, 100, 200)
 
     mask = cv2.inRange(frame, lowerLimit1, upperLimit1)
 
@@ -98,7 +102,7 @@ while True:
     if len(x_list) > 0:
         frame = cv2.rectangle(frame, (min(x_list), min(y_list)), (max(x_list)+150, max(y_list)+150), (0,255,0), 2)
     #print(x_list)"""
-    cv2.imshow('frame', opening)
+    cv2.imshow('frame', edge)
        
     if cv2.waitKey(10) & 0xFF == ord('q'):
         break      
